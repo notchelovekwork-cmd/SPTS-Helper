@@ -1,0 +1,42 @@
+name: Build & Self-Test (Windows x64)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile SPTS_Helper.exe (.NET 4.8 x64)
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\build.ps1
+
+      - name: Run automated fail-safe self-tests
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath .\SPTS_Helper.exe -ArgumentList '--self-test' -Wait -PassThru
+          if (Test-Path .\selftest_result.txt) { Get-Content .\selftest_result.txt }
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+
+      - name: Print SHA-256 checksum
+        shell: pwsh
+        run: |
+          (Get-FileHash -Algorithm SHA256 .\SPTS_Helper.exe).Hash
+
+      - name: Upload compiled SPTS_Helper.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SPTS_Helper_Windows_x64
+          path: |
+            SPTS_Helper.exe
+            links.json
+            LICENSE
+            README.md
