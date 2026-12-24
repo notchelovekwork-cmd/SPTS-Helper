@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://notchelovekwork-cmd.github.io/SPTS-Helper/sitemap.xml

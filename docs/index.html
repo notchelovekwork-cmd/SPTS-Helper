@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPTS Helper v2.0 — Open-Source SPTS Classic Autofarm, Auto-Bath &amp; Macro Tool (Roblox)</title>
+  <meta name="description" content="Free open-source Windows autofarm &amp; macro helper for SPTS Classic (Super Power Training Simulator, Roblox): Fail-Safe Auto-Bath for 24h Stay Alive, Anti-AFK (no Error 278), Macro Recorder, Auto-Clicker, Auto-NPC, Dumbbell 6+Max, and 1-10 Graphics. 100% readable C#, zero injection." />
+  <meta name="keywords" content="SPTS Classic autofarm, SPTS Helper, Super Power Training Simulator macro, Roblox SPTS Auto-Bath, Body Toughness autofarm, Fist Strength autoclicker, Psychic Power anti-afk, Sathopian quests, 24h Stay Alive, автофарм SPTS Classic, макрос SPTS, автованна Roblox" />
+  <link rel="canonical" href="https://notchelovekwork-cmd.github.io/SPTS-Helper/" />
+
+  <!-- OpenGraph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SPTS Helper v2.0 — Open-Source SPTS Classic Autofarm &amp; Auto-Bath" />
+  <meta property="og:description" content="Fail-Safe Auto-Bath, Anti-AFK, Roblox-Only Macro Recorder, Auto-Clicker, Auto-NPC, and 1-10 Graphics for SPTS Classic. 100% open-source C# — build from source in 2 seconds." />
+  <meta property="og:url" content="https://notchelovekwork-cmd.github.io/SPTS-Helper/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/notchelovekwork-cmd/SPTS-Helper/main/assets/screenshots/farm_dark.png" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SPTS Helper",
+    "softwareVersion": "2.0.0",
+    "operatingSystem": "Windows 10, Windows 11 (x64)",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "Open-source Windows autofarm, fail-safe Auto-Bath, Anti-AFK, and macro helper for Super Power Training Simulator (SPTS Classic) on Roblox. Built in readable C# + WPF with zero injection.",
+    "url": "https://notchelovekwork-cmd.github.io/SPTS-Helper/",
+    "codeRepository": "https://github.com/notchelovekwork-cmd/SPTS-Helper",
+    "downloadUrl": "https://github.com/notchelovekwork-cmd/SPTS-Helper/releases/latest",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0E0F12;
+      --bar: #131419;
+      --surface: #17181E;
+      --surface-hi: #20222A;
+      --well: #0B0C0F;
+      --border: #262832;
+      --border-hi: #3B3E4C;
+      --text: #F3F4F6;
+      --sub: #B4B8C4;
+      --muted: #767B8A;
+      --accent: #DDA13B;
+      --accent-soft: rgba(221, 161, 59, 0.14);
+      --ok: #22C55E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0px,
+        transparent 10px,
+        rgba(255, 255, 255, 0.03) 10px,
+        rgba(255, 255, 255, 0.03) 15px
+      );
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: var(--bar);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 5px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(221,161,59,0.4);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 7px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--border-hi); background: var(--surface-hi); color: var(--text);
+      text-decoration: none; transition: 120ms ease;
+    }
+    .btn:hover { background: #2A2D38; text-decoration: none; }
+    .btn-pri { background: var(--text); color: #0B0C0F; border-color: var(--text); }
+    .btn-pri:hover { opacity: 0.9; background: var(--text); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 26px 24px;
+      margin-bottom: 22px;
+    }
+    .hero h2 { margin: 0 0 10px; font-size: 26px; line-height: 1.25; }
+    .hero p { margin: 0 0 16px; color: var(--sub); font-size: 15px; max-width: 780px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      font-size: 12px; color: var(--sub); background: var(--well);
+      border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px;
+    }
+    .pill strong { color: var(--ok); }
+    .shots {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px; margin-bottom: 22px;
+    }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; text-align: center;
+    }
+    .shot-card img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-hi); }
+    .shot-card figcaption { margin-top: 8px; font-size: 12.5px; color: var(--sub); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px; margin-bottom: 22px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
+    .card p, .card li { margin: 0; font-size: 13.5px; color: var(--sub); }
+    .card ul { margin: 8px 0 0; padding-left: 18px; }
+    .card li { margin-bottom: 5px; }
+    pre {
+      background: var(--well); border: 1px solid var(--border); border-radius: 7px;
+      padding: 10px 12px; overflow-x: auto; font-size: 12.5px; color: var(--text);
+      margin: 8px 0 0;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--accent); }
+    footer {
+      margin-top: 28px; text-align: center; font-size: 12.5px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-label="SPTS Helper Logo">
+          <polygon points="7,1.5 17,1.5 22.5,7 22.5,17 17,22.5 7,22.5 1.5,17 1.5,7" fill="#0B0C0F" stroke="#3B3E4C" stroke-width="1.3"/>
+          <polygon points="8,4 16,4 20,8 20,16 16,20 8,20 4,16 4,8" fill="rgba(221,161,59,0.14)" stroke="#DDA13B" stroke-width="1"/>
+          <path d="M15.2 8.2H9.8L8.4 10.6L15.6 13.4L14.2 15.8H8.8" stroke="#F3F4F6" stroke-width="2" stroke-linecap="square"/>
+          <rect x="15.2" y="7.2" width="2" height="2" fill="#DDA13B"/>
+          <rect x="6.8" y="14.8" width="2" height="2" fill="#DDA13B"/>
+        </svg>
+        <h1>SPTS Helper</h1>
+        <span class="badge">v2.0.0 · Open-Source</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-pri" href="https://github.com/notchelovekwork-cmd/SPTS-Helper/releases/latest">Download SPTS_Helper.exe</a>
+        <a class="btn" href="https://github.com/notchelovekwork-cmd/SPTS-Helper">View Source on GitHub</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Open-Source Autofarm, Fail-Safe Auto-Bath &amp; Macro Tool for SPTS Classic</h2>
+      <p>
+        Train <strong>Body Toughness (BT)</strong>, <strong>Fist Strength (FS)</strong>, <strong>Psychic Power (PP)</strong>, <strong>Movement Speed</strong>, <strong>Jump Force</strong>, and complete <strong>Sathopian quests</strong> &amp; <strong>24h Stay Alive</strong> safely on Windows 10/11. Written in pure readable C# + DirectX WPF — zero memory reading, zero DLL injection.
+      </p>
+      <div class="pill-row">
+        <span class="pill"><strong>100% Open-Source</strong> (9 readable .cs files)</span>
+        <span class="pill">Build from source in 2s (<code>build.ps1</code>)</span>
+        <span class="pill">No Exploits / No Injection</span>
+        <span class="pill">EN &amp; RU Interface</span>
+        <span class="pill">Dark &amp; Light Themes</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-pri" href="https://github.com/notchelovekwork-cmd/SPTS-Helper/releases/latest">Download v2.0.0 (.exe)</a>
+        <a class="btn" href="https://github.com/notchelovekwork-cmd/SPTS-Helper">GitHub Repository</a>
+        <a class="btn" href="https://github.com/notchelovekwork-cmd/SPTS-Helper/issues/new?template=bug_report.yml">Report a Bug</a>
+      </div>
+    </section>
+
+    <section class="shots">
+      <figure class="shot-card">
+        <img src="https://raw.githubusercontent.com/notchelovekwork-cmd/SPTS-Helper/main/assets/screenshots/farm_dark.png" alt="SPTS Helper v2.0 Farm Autofarm Modules Dark UI" />
+        <figcaption><strong>Farm Modules (Obsidian Dark)</strong> — Anti-AFK (no Error 278), Auto-Clicker, Movement, Auto-NPC Targeter &amp; Global Safety.</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="https://raw.githubusercontent.com/notchelovekwork-cmd/SPTS-Helper/main/assets/screenshots/auto_bath_light.png" alt="SPTS Helper v2.0 Smart Auto-Bath Alabaster Light UI" />
+        <figcaption><strong>Smart Auto-Bath (Alabaster Light)</strong> — Dedicated HP monitor, Freeze Watchdog, Blind-Exit Failsafe &amp; <code>Dumbbell (6 + Max)</code> while healing.</figcaption>
+      </figure>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Fail-Safe Smart Auto-Bath</h3>
+        <p>Built specifically to protect <strong>24h Stay Alive</strong> quests during Lava, Acid, Iceberg, Tornado, or Slot-5 Dimension farming.</p>
+        <ul>
+          <li>Isolated <code>Highest</code>-priority HP monitor &amp; Freeze Watchdog</li>
+          <li>Blind-exit protection if HP bar disappears or capture stalls</li>
+          <li><strong>While Healing:</strong> auto-equips Slot 6 Dumbbell &amp; selects max unlocked weight (<code>Weight I–IX</code>)</li>
+          <li>Works in background while you use other apps</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Macro Recorder &amp; Farm Tools</h3>
+        <ul>
+          <li><strong>Roblox-Only Macro Recorder:</strong> preserves exact end wait, live <code>Keyboard only</code>, editable Repeat &amp; Speed</li>
+          <li><strong>Anti-AFK:</strong> stops Error 278 without breaking invisibility (<code>T</code>) or meditation</li>
+          <li><strong>Auto-Clicker &amp; Movement:</strong> LMB/RMB, <code>W+Space</code>, <code>A/D+Jump</code></li>
+          <li><strong>1–10 Graphics Switcher &amp; Custom Hotkeys</strong> with Roblox key protection (<code>T, O, I, WASD</code>)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Verify 0 Viruses Yourself</h3>
+        <p>Don't trust prebuilt <code>.exe</code> files? Compile straight from the readable C# source on GitHub in 2 seconds using Windows' built-in .NET compiler:</p>
+        <pre>powershell -ExecutionPolicy Bypass -File .\build.ps1</pre>
+        <p style="margin-top:8px;">Or inspect every line in <a href="https://github.com/notchelovekwork-cmd/SPTS-Helper/tree/main/src">src/</a> and check the verified CI build on <a href="https://github.com/notchelovekwork-cmd/SPTS-Helper/actions">GitHub Actions</a>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>SPTS Helper v2.0 на русском (Автофарм для SPTS Classic, Roblox)</h3>
+      <p>
+        Бесплатный open-source помощник, <strong>автофарм и макрос для SPTS Classic</strong> на Windows 10/11: умная <strong>автованна (Auto-Bath)</strong> с защитой от смертей на 24ч квестах и экипировкой гантели во время отхила (<code>Dumbbell 6 + Max</code>), безопасный <strong>Анти-АФК Roblox</strong> (без Error 278), <strong>Автокликер</strong>, <strong>Авто-NPC</strong>, запись макросов только внутри Roblox и переключение графики 1–10. Весь исходный код открыт на <a href="https://github.com/notchelovekwork-cmd/SPTS-Helper">GitHub</a> — можно проверить на вирусы и пересобрать самому через <code>build.ps1</code>.
+      </p>
+    </section>
+
+    <footer>
+      MIT Licensed Open-Source Project · <a href="https://github.com/notchelovekwork-cmd/SPTS-Helper">github.com/notchelovekwork-cmd/SPTS-Helper</a> · <a href="https://github.com/notchelovekwork-cmd/SPTS-Helper/releases">Releases</a>
+    </footer>
+  </div>
+</body>
+</html>
