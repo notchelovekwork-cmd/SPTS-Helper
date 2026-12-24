@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report a broken feature, Auto-Bath issue, or UI problem in SPTS Helper
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **SPTS Helper**!
+        Before submitting, open the **Support** tab inside SPTS Helper and click **Run Check** -> **Copy Debug Info**.
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Which feature is affected?
+      options:
+        - Smart Auto-Bath
+        - Farm (Anti-AFK / Auto-Clicker / Movement / Auto-NPC)
+        - Macro Recorder / Playback
+        - Keybindings / Graphics 1-10
+        - Telegram Alerts
+        - UI / Theme / Compact Bar
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe what went wrong and what you expected to happen.
+      placeholder: Example: Auto-Bath did not exit when HP dropped below 45% in Lava...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open SPTS Classic
+        2. Select Custom Macro in Auto-Bath
+        3. Press F3...
+    validations:
+      required: true
+
+  - type: textarea
+    id: debug_info
+    attributes:
+      label: Debug Info (from Support -> Copy Debug Info)
+      description: Safe sanitized diagnostics (no tokens or private data).
+      render: markdown
+    validations:
+      required: false

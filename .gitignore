@@ -1,0 +1,16 @@
+# Local runtime & private tokens (never commit!)
+.bridge_token
+.bridge_port
+.tg_bot_token
+.tg_allowed_chat
+config.json
+bath_log.txt
+diagnostics.log
+tg_bot.log
+selftest_result.txt
+preview_qa/
+release_build/
+macros/*.json
+__pycache__/
+*.pyc
+SPTS_Helper.exe
